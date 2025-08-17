@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Bamboo Bites</title>
+  <meta name="description" content="A clean, elegant coffee shop landing page inspired by Malaybalay City Coffee. Built with TailwindCSS.">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Earthy palette inspired by craft coffee vibes */
+      --coffee-900:#2a1e1a; /* near-black brown */
+      --coffee-800:#3b2a24;
+      --coffee-700:#4e3b31;
+      --coffee-600:#6b4f3a; /* moka */
+      --coffee-500:#8b5e34; /* caramel */
+      --coffee-300:#c3a68a; /* latte */
+      --coffee-100:#f5efe7; /* cream */
+      --leaf-500:#5e8a57; /* subtle green accent */
+    }
+    .font-display{font-family:"Playfair Display",serif}
+    .font-sans{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"}
+    .glass{backdrop-filter:saturate(160%) blur(10px); background:rgba(255,255,255,.08);}
+    /* smooth reveal */
+    .reveal{opacity:0; transform:translateY(10px); transition:all .6s ease}
+    .reveal.show{opacity:1; transform:none}
+  </style>
+</head>
+<body class="bg-[var(--coffee-900)] text-white font-sans selection:bg-[var(--coffee-500)] selection:text-white">
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-4 mb-3 flex items-center justify-between rounded-2xl glass border border-white/10 p-3">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="img/bites.logo.png" alt="Malaybalay City Coffee Logo" class="h-10 w-auto">
+
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#menu" class="hover:text-[var(--coffee-300)]">Menu</a>
+          <a href="#about" class="hover:text-[var(--coffee-300)]">About</a>
+          <a href="#locations" class="hover:text-[var(--coffee-300)]">Locations</a>
+          <a href="#events" class="hover:text-[var(--coffee-300)]">Offers</a>
+          <a href="#contact" class="px-4 py-2 rounded-xl border border-white/20 hover:bg-white/10">Contact</a>
+        </div>
+        <!-- mobile -->
+
+        <button id="openMenu" class="md:hidden inline-flex items-center justify-center rounded-xl border border-white/20 px-3 py-2">
+          <!-- Hamburger icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile drawer -->
+    <div id="drawer" class="fixed inset-0 z-40 hidden">
+      <div class="absolute inset-0 bg-black/60" id="backdrop"></div>
+      <div class="ml-auto h-full w-80 bg-[var(--coffee-800)] border-l border-white/10 p-6 space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg">Navigation</span>
+          <button id="closeMenu" class="rounded-lg border border-white/20 px-2 py-1">✕</button>
+        </div>
+        <nav class="flex flex-col gap-4 text-base">
+          <a class="hover:text-[var(--coffee-300)]" href="#menu">Menu</a>
+          <a class="hover:text-[var(--coffee-300)]" href="#about">About</a>
+          <a class="hover:text-[var(--coffee-300)]" href="#locations">Locations</a>
+          <a class="hover:text-[var(--coffee-300)]" href="#events">Offers</a>
+          <a class="hover:text-[var(--coffee-300)]" href="#contact">Contact</a>
+        </nav>        
+      </div>
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative isolate overflow-hidden min-h-[88vh] grid">
+    <img src="img/landing.photo.jpg" alt="Coffee hero" class="absolute inset-0 h-full w-full object-cover object-center opacity-70">
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--coffee-900)] via-[var(--coffee-900)]/60 to-transparent"></div>
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-40 place-self-end w-full">
+      <div class="max-w-2xl">
+        <p class="uppercase tracking-[0.2em] text-sm text-[var(--coffee-300)]">Fresh & Local · Bukidnon</p>
+        <h1 class="font-display text-5xl sm:text-6xl font-extrabold leading-tight mt-3">
+            From the Grill to Your Heart, <br class="hidden sm:block">Bites You’ll Always Remember.
+        </h1>
+        <p class="mt-4 text-white/80">
+            Locally sourced ingredients. Flavor-packed dishes. Perfect for barkada hangouts, family gatherings, and every craving in between.
+        </p>
+
+        <div class="mt-8 flex gap-3">
+          <a href="#menu" class="px-5 py-3 rounded-xl bg-[var(--coffee-500)] hover:bg-[var(--coffee-600)] font-medium">Explore Menu</a>
+          <a href="#about" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+<section id="menu" class="relative">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+    <!-- Section Header -->
+    <div class="flex items-end justify-between gap-6">
+      <div>
+        <h2 class="font-display text-4xl sm:text-5xl text-[var(--coffee-100)]">Menu Highlights</h2>
+        <p class="mt-2 text-white/80 max-w-xl">Signature drinks and comfort bites inspired by the heart of Bukidnon.</p>
+      </div>
+      <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)] transition">Order / Inquire</a>
+    </div>
+
+    <!-- Menu Cards -->
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Card -->
+      <article class="group rounded-2xl overflow-hidden border border-[var(--coffee-600)] bg-[var(--coffee-900)] shadow-lg hover:shadow-[var(--coffee-700)] transition">
+        <img class="h-44 w-full object-cover group-hover:scale-105 transition-transform" src="img/C.INASAL.jpg" alt="Chicken Inasal"/>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-[var(--coffee-100)]">Chicken Inasal</h3>
+            <span class="text-sm text-[var(--coffee-300)]">₱155</span>
+          </div>
+          <p class="mt-1 text-sm text-white/70">The grill is on! Smokey and savory flavored Chicken alongside with our signature Chicken Oil and Pickled Papaya. It’s simply delicious!
+            Ali na!
+</p>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="group rounded-2xl overflow-hidden border border-[var(--coffee-600)] bg-[var(--coffee-900)] shadow-lg hover:shadow-[var(--coffee-700)] transition">
+        <img class="h-44 w-full object-cover group-hover:scale-105 transition-transform" src="img/C.B.BURGER.jpg" alt="Chicken Buffalo Burger"/>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-[var(--coffee-100)]">Chicken Buffalo Burger</h3>
+            <span class="text-sm text-[var(--coffee-300)]">₱100</span>
+          </div>
+          <p class="mt-1 text-sm text-white/70">Want to eat burger but doesn’t like beef patty? 
+                                                Yes, we got you! 
+                                                This is the moment you’ve been waiting for. Chicken Buffalo Burger is now available here at El Bamboo Bites. It’s simply delicious!</p>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="group rounded-2xl overflow-hidden border border-[var(--coffee-600)] bg-[var(--coffee-900)] shadow-lg hover:shadow-[var(--coffee-700)] transition">
+        <img class="h-44 w-full object-cover group-hover:scale-105 transition-transform" src="img/nachos.jpg" alt="Nachos"/>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-[var(--coffee-100)]">Nachos</h3>
+            <span class="text-sm text-[var(--coffee-300)]">₱100</span>
+          </div>
+          <p class="mt-1 text-sm text-white/70">Spoil yourself with our nachos and hotdog in a bun with overloaded cheese. Try it now!</p>
+        </div>
+      </article>
+    </div>
+
+<!-- Category Tabs -->
+<div class="mt-10 flex flex-wrap items-center gap-3 text-sm">
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] bg-[var(--coffee-700)] text-[var(--coffee-100)]" data-category="all">All</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="rice-meals">Rice Meals</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="platters">Platters</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="fries">Fries</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="pastas">Pastas</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="burgers">Burgers</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="milkshakes">Milkshakes</button>
+  <button class="category-btn px-4 py-2 rounded-xl border border-[var(--coffee-300)] hover:bg-[var(--coffee-700)]" data-category="drinks">Drinks</button>
+</div>
+
+<!-- Menu Items -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
+
+  <!-- Rice Meals -->
+  <div class="menu-item rice-meals">
+    <img src="images/chicken-wings-original.jpg" alt="Chicken Wings Original" class="w-full rounded-lg">
+    <h3>Chicken Wings Original</h3>
+    <p>₱110.00</p>
+  </div>
+  <div class="menu-item rice-meals">
+    <img src="images/chicken-wings-flavors.jpg" alt="Chicken Wings Flavors" class="w-full rounded-lg">
+    <h3>Chicken Wings Flavors (Buffalo, Buttered Garlic, Cream Cheese, Rhum BBQ)</h3>
+    <p>₱120.00</p>
+  </div>
+  <div class="menu-item rice-meals">
+    <img src="images/chicken-inasal.jpg" alt="Chicken Inasal Pecho" class="w-full rounded-lg">
+    <h3>Chicken Inasal Pecho</h3>
+    <p>₱155.00</p>
+  </div>
+  <div class="menu-item rice-meals">
+    <img src="images/grilled-liempo.jpg" alt="Grilled Liempo" class="w-full rounded-lg">
+    <h3>Grilled Liempo</h3>
+    <p>₱155.00</p>
+  </div>
+  <div class="menu-item rice-meals">
+    <img src="images/pork-chop.jpg" alt="Pork Chop" class="w-full rounded-lg">
+    <h3>Pork Chop</h3>
+    <p>₱125.00</p>
+  </div>
+  <div class="menu-item rice-meals">
+    <img src="images/rice.jpg" alt="Rice" class="w-full rounded-lg">
+    <h3>Rice</h3>
+    <p>₱20.00</p>
+  </div>
+
+  <!-- Platters -->
+  <div class="menu-item platters">
+    <img src="images/beef-siomai.jpg" alt="Beef Siomai" class="w-full rounded-lg">
+    <h3>Beef Siomai (Fried/Steamed)</h3>
+    <p>₱100.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/chicken-pop-classic.jpg" alt="Chicken Pop Classic" class="w-full rounded-lg">
+    <h3>Chicken Pop Classic</h3>
+    <p>₱150.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/chicken-pop-flavors.jpg" alt="Chicken Pop Flavors" class="w-full rounded-lg">
+    <h3>Chicken Pop Flavors (Buffalo, Buttered Garlic, Cream Cheese, Rhum BBQ)</h3>
+    <p>₱160.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/chicken-wings-original-platter.jpg" alt="Chicken Wings Original Platter" class="w-full rounded-lg">
+    <h3>Chicken Wings Original</h3>
+    <p>₱190.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/chicken-wings-flavors-platter.jpg" alt="Chicken Wings Flavors Platter" class="w-full rounded-lg">
+    <h3>Chicken Wings Flavors (Buffalo, Buttered Garlic, Cream Cheese, Rhum BBQ)</h3>
+    <p>₱200.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="imgages/fish fillet" alt="Fish Fillet" class="w-full rounded-lg">
+    <h3>Fish Fillet</h3>
+    <p>₱190.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/pancit-guisado.jpg" alt="Pancit Guisado" class="w-full rounded-lg">
+    <h3>Pancit Guisado</h3>
+    <p>₱185.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/sotanghon-guisado.jpg" alt="Sotanghon Guisado" class="w-full rounded-lg">
+    <h3>Sotanghon Guisado</h3>
+    <p>₱185.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/pork-sisig.jpg" alt="Sizzling Pork Sisig" class="w-full rounded-lg">
+    <h3>Sizzling Pork Sisig</h3>
+    <p>₱195.00</p>
+  </div>
+  <div class="menu-item platters">
+    <img src="images/spicy-garlic-shrimp.jpg" alt="Spicy Garlic Shrimp" class="w-full rounded-lg">
+    <h3>Spicy Garlic Shrimp</h3>
+    <p>₱230.00</p>
+  </div>
+
+  <!-- Fries -->
+  <div class="menu-item fries">
+    <img src="images/fries-classic.jpg" alt="Classic Fries" class="w-full rounded-lg">
+    <h3>Classic</h3>
+    <p>₱50.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/fries-bbq.jpg" alt="BBQ Fries" class="w-full rounded-lg">
+    <h3>BBQ</h3>
+    <p>₱60.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/fries-cheese.jpg" alt="Cheese Fries" class="w-full rounded-lg">
+    <h3>Cheese</h3>
+    <p>₱60.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/fries-sour-cream.jpg" alt="Sour Cream Fries" class="w-full rounded-lg">
+    <h3>Sour Cream</h3>
+    <p>₱60.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/fries-overload-cheese.jpg" alt="Overload Cheese Fries" class="w-full rounded-lg">
+    <h3>Overload Cheese</h3>
+    <p>₱80.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/chick-n-fries.jpg" alt="Chick n' Fries" class="w-full rounded-lg">
+    <h3>Chick n' Fries</h3>
+    <p>₱145.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/wing-n-fries.jpg" alt="Wing n' Fries" class="w-full rounded-lg">
+    <h3>Wing n' Fries</h3>
+    <p>₱155.00</p>
+  </div>
+  <div class="menu-item fries">
+    <img src="images/nachos.jpg" alt="Nachos" class="w-full rounded-lg">
+    <h3>Nachos</h3>
+    <p>₱100.00</p>
+  </div>
+
+  <!-- Pastas -->
+  <div class="menu-item pastas">
+    <img src="images/chicken-mushroom-carbonara.jpg" alt="Chicken & Mushroom Carbonara" class="w-full rounded-lg">
+    <h3>Chicken & Mushroom Carbonara</h3>
+    <p>₱110.00</p>
+  </div>
+  <div class="menu-item pastas">
+    <img src="images/ham-mushroom-carbonara.jpg" alt="Ham & Mushroom Carbonara" class="w-full rounded-lg">
+    <h3>Ham & Mushroom Carbonara</h3>
+    <p>₱110.00</p>
+  </div>
+  <div class="menu-item pastas">
+    <img src="images/tuna-carbonara.jpg" alt="Tuna Carbonara" class="w-full rounded-lg">
+    <h3>Tuna Carbonara</h3>
+    <p>₱110.00</p>
+  </div>
+  <div class="menu-item pastas">
+    <img src="images/spaghetti.jpg" alt="Spaghetti" class="w-full rounded-lg">
+    <h3>Spaghetti</h3>
+    <p>₱110.00</p>
+  </div>
+
+  <!-- Burgers -->
+  <div class="menu-item burgers">
+    <img src="images/cheese-burger.jpg" alt="Cheese Burger" class="w-full rounded-lg">
+    <h3>Cheese Burger (with Fries)</h3>
+    <p>₱100.00</p>
+  </div>
+  <div class="menu-item burgers">
+    <img src="images/chicken-buffalo-burger.jpg" alt="Chicken Buffalo Burger" class="w-full rounded-lg">
+    <h3>Chicken Buffalo Burger (with Fries)</h3>
+    <p>₱100.00</p>
+  </div>
+  <div class="menu-item burgers">
+    <img src="images/hawaiian-burger.jpg" alt="Hawaiian Burger" class="w-full rounded-lg">
+    <h3>Hawaiian Burger (with Fries)</h3>
+    <p>₱100.00</p>
+  </div>
+  <div class="menu-item burgers">
+    <img src="images/ultimate-burger.jpg" alt="Ultimate Burger" class="w-full rounded-lg">
+    <h3>Ultimate Burger (with Fries)</h3>
+    <p>₱120.00</p>
+  </div>
+  <div class="menu-item burgers">
+    <img src="images/big-boss-burger.jpg" alt="Big Boss Burger" class="w-full rounded-lg">
+    <h3>Big Boss Burger (with Fries)</h3>
+    <p>₱135.00</p>
+  </div>
+
+  <!-- Milkshakes -->
+  <div class="menu-item milkshakes">
+    <img src="images/black-forest-shake.jpg" alt="Black Forest Milkshake" class="w-full rounded-lg">
+    <h3>Black Forest</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/cookies-cream-shake.jpg" alt="Cookies & Cream Milkshake" class="w-full rounded-lg">
+    <h3>Cookies & Cream</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/melon-shake.jpg" alt="Melon Milkshake" class="w-full rounded-lg">
+    <h3>Melon</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/strawberry-shake.jpg" alt="Strawberry Milkshake" class="w-full rounded-lg">
+    <h3>Strawberry</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/ube-shake.jpg" alt="Ube Milkshake" class="w-full rounded-lg">
+    <h3>Ube</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/avocado-shake.jpg" alt="Fresh Avocado Milkshake" class="w-full rounded-lg">
+    <h3>Fresh Avocado (Seasonal)</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/mango-shake.jpg" alt="Fresh Mango Milkshake" class="w-full rounded-lg">
+    <h3>Fresh Mango</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item milkshakes">
+    <img src="images/watermelon-shake.jpg" alt="Fresh Watermelon Milkshake" class="w-full rounded-lg">
+    <h3>Fresh Watermelon</h3>
+    <p>₱65.00</p>
+  </div>
+
+  <!-- Drinks -->
+  <div class="menu-item drinks">
+    <img src="images/bottled-water.jpg" alt="Bottled Water" class="w-full rounded-lg">
+    <h3>Bottled Water</h3>
+    <p>₱20.00</p>
+  </div>
+  <div class="menu-item drinks">
+    <img src="images/coke-mismo.jpg" alt="Coke Mismo" class="w-full rounded-lg">
+    <h3>Coke Mismo</h3>
+    <p>₱25.00</p>
+  </div>
+  <div class="menu-item drinks">
+    <img src="images/coke-float.jpg" alt="Coke Float" class="w-full rounded-lg">
+    <h3>Coke Float</h3>
+    <p>₱65.00</p>
+  </div>
+  <div class="menu-item drinks">
+    <img src="images/cucumber-lemonade.jpg" alt="Cucumber Lemonade Pitcher" class="w-full rounded-lg">
+    <h3>Cucumber Lemonade (Pitcher)</h3>
+    <p>₱70.00</p>
+  </div>
+  <div class="menu-item drinks">
+    <img src="images/iced-tea-glass.jpg" alt="Iced Tea Glass" class="w-full rounded-lg">
+    <h3>Iced Tea (Glass)</h3>
+    <p>₱20.00</p>
+  </div>
+  <div class="menu-item drinks">
+    <img src="images/iced-tea-pitcher.jpg" alt="Iced Tea Pitcher" class="w-full rounded-lg">
+    <h3>Iced Tea (Pitcher)</h3>
+    <p>₱70.00</p>
+  </div>
+
+</div>
+
+
+
+
+
+<!-- JavaScript for Filtering -->
+<script>
+  const buttons = document.querySelectorAll('.category-btn');
+  const items = document.querySelectorAll('.menu-item');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active state from all buttons
+      buttons.forEach(b => b.classList.remove('bg-[var(--coffee-700)]', 'text-[var(--coffee-100)]'));
+      // Add active state to clicked button
+      btn.classList.add('bg-[var(--coffee-700)]', 'text-[var(--coffee-100)]');
+      
+      const category = btn.getAttribute('data-category');
+      
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="relative bg-[var(--coffee-800)] border-y border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="order-2 lg:order-1">
+        <h2 class="font-display text-4xl sm:text-5xl">Who We Are</h2>
+        <p class="mt-4 text-white/80">We serve comfort on a plate — from sizzling bamboo-fresh specials to snacks you’ll keep craving.</p>
+        <ul class="mt-6 space-y-3 text-white/80">
+          <li>• Made with fresh, locally sourced ingredients</li>
+          <li>• Proudly supporting Bukidnon’s homegrown flavors</li>
+          <li>• A cozy spot for friends, family, and good food vibes</li>
+        </ul>
+        <div class="mt-8 flex gap-3">
+          <a href="#events" class="px-5 py-3 rounded-xl bg-[var(--coffee-500)] hover:bg-[var(--coffee-600)] font-medium">See Offers</a>
+          <a href="#contact" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">Partner with Us</a>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="aspect-[4/3] rounded-3xl overflow-hidden border border-white/10">
+          <img class="h-full w-full object-cover" src="img/bamboo.jpg" alt="Cafe interior"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- LOCATIONS -->
+<section id="locations" class="relative">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-4xl sm:text-5xl">Visit Us</h2>
+      <p class="mt-2 text-white/70">
+        Connect with us online or find us in person. Check the cards below for quick links to our page, direct chat, and exact location.
+      </p>
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Facebook Page -->
+      <div class="rounded-2xl border border-white/10 bg-[var(--coffee-800)] overflow-hidden">
+        <img class="h-40 w-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Page" style="background-color:#1877f2; object-fit: contain;"/>
+        <div class="p-5 space-y-2">
+          <h3 class="font-semibold">Follow Us on Facebook</h3>
+          <p class="text-sm text-white/70">Stay updated with our latest menu, promos, and events.</p>
+          <a href="https://web.facebook.com/profile.php?id=100083575051823&mibextid=LQQJ4d" target="_blank" class="text-blue-400 hover:underline">Visit Facebook Page</a>
+        </div>
+      </div>
+
+      <!-- Messenger -->
+      <div class="rounded-2xl border border-white/10 bg-[var(--coffee-800)] overflow-hidden">
+        <img class="h-40 w-full object-cover" src="https://upload.wikimedia.org/wikipedia/commons/8/83/Facebook_Messenger_4_Logo.svg" alt="Messenger" style="background-color:#00b2ff; object-fit: contain;"/>
+        <div class="p-5 space-y-2">
+          <h3 class="font-semibold">Message Us on Messenger</h3>
+          <p class="text-sm text-white/70">Send us your orders or inquiries instantly.</p>
+          <a href="https://m.me/elbamboobites" target="_blank" class="text-blue-400 hover:underline">Open Messenger</a>
+        </div>
+      </div>
+
+      <!-- Google Map -->
+      <div class="rounded-2xl border border-white/10 bg-[var(--coffee-800)] overflow-hidden">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.5221525875454!2d125.02726897476828!3d7.997378292028375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff0fbfb54b3d9d%3A0xb8eaf87876d8d21!2sEl%20Bamboo%20Bites!5e1!3m2!1sen!2sph!4v1755188100796!5m2!1sen!2sph"
+          width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="p-5 space-y-2">
+          <h3 class="font-semibold">Find Us Here</h3>
+          <p class="text-sm text-white/70">Visit our location in Zone 1 Poblacion Lantapan Bukidnon.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- EVENTS / SERVICES -->
+  <section id="events" class="relative bg-[var(--coffee-800)] border-y border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+         <h2 class="font-display text-4xl sm:text-5xl">Party Trays & Bulk Orders</h2>
+        <p class="mt-3 text-white/80">Perfect for gatherings, office lunches, barkada trips, and special occasions. Available in trays or neatly packed lunch boxes—ready to share and enjoy.</p>
+        <ul class="mt-6 space-y-3 text-white/80">
+        <li>• Rice meals & platters for sharing</li>
+        <li>• Packed meals for events & meetings</li>
+        <li>• Flavored wings, pasta, & sides available</li>
+        <li>• Advance orders for 10 pax and up</li>
+        </ul>
+
+          <a href="#contact" class="mt-8 inline-flex px-5 py-3 rounded-xl bg-[var(--coffee-500)] hover:bg-[var(--coffee-600)] font-medium">Get a Quote</a>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[var(--coffee-900)]">
+            <img class="h-36 w-full object-cover" src="img/bulk.4.jpg" alt="Pop‑up"/>
+            <div class="p-5">
+              <h3 class="font-semibold">Burger Packs</h3>
+              <p class="mt-1 text-sm text-white/70">Boxes of juicy burgers perfect for sharing at parties or office breaks.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[var(--coffee-900)]">
+            <img class="h-36 w-full object-cover" src="img/bulk.jpg" alt="Corporate"/>
+            <div class="p-5">
+              <h3 class="font-semibold">Chicken & Rice Lunch Boxes</h3>
+              <p class="mt-1 text-sm text-white/70">Individually packed meals with savory chicken and rice for easy serving.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[var(--coffee-900)]">
+            <img class="h-36 w-full object-cover" src="img/bulkkk.jpg" alt="Weddings"/>
+            <div class="p-5">
+              <h3 class="font-semibold">Pasta Trays</h3>
+              <p class="mt-1 text-sm text-white/70">Generous servings of creamy or saucy pasta in ready-to-serve trays.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/10 bg-[var(--coffee-900)]">
+            <img class="h-36 w-full object-cover" src="img/drink...jpg" alt="Workshops"/>
+            <div class="p-5">
+              <h3 class="font-semibold">Drinks by the Cup</h3>
+              <p class="mt-1 text-sm text-white/70">Refreshing iced tea, lemonade, or specialty drinks for big groups.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
+      <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-[var(--coffee-700)] to-[var(--coffee-900)] p-10">
+        <h3 class="font-display text-3xl sm:text-4xl">Visit Us & Taste the Difference</h3>
+        <p class="mt-2 text-white/70">Drop by for your favorites—perfect for barkada hangouts, study breaks, and family treats.</p>
+        <div class="mt-6 flex justify-center gap-3">
+          <a href="#contact" class="px-5 py-3 rounded-xl bg-[var(--coffee-500)] hover:bg-[var(--coffee-600)] font-medium">Message Us</a>
+          <a href="#menu" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">View Full Menu</a>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative bg-[var(--coffee-800)] border-y border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10">
+      <div>
+        <h2 class="font-display text-4xl sm:text-5xl">Contact Us</h2>
+        <p class="mt-3 text-white/80">DM us on Facebook or send a message via the form. Replace the action URL with your endpoint (e.g., Formspree).</p>
+        <div class="mt-6 space-y-2 text-white/80">
+        <p>Facebook: <a class="underline hover:text-[var(--coffee-300)]" href="https://web.facebook.com/profile.php?id=100083575051823&mibextid=LQQJ4d" target="_blank">El Bamboo Bites</a></p>
+          <p>Email: Elbamboobites@gmail.com</p>
+          <p>Phone: +63 956 281 9983</p>
+        </div>
+      </div>
+      <form class="space-y-4" action="#" method="post" onsubmit="event.preventDefault(); alert('Demo only — wire this to your backend or Formspree.');">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm mb-1">First name</label>
+            <input class="w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/20" required>
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Last name</label>
+            <input class="w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/20" required>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Email</label>
+          <input type="email" class="w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/20" required>
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Message</label>
+          <textarea rows="4" class="w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/20" placeholder="Let us know your event date, headcount, and budget..." required></textarea>
+        </div>
+        <button class="px-5 py-3 rounded-xl bg-[var(--coffee-500)] hover:bg-[var(--coffee-600)] font-medium">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-white/70">
+        <p>© <span id="year"></span> El Bamboo Bites • Built with ♥</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-white">Privacy</a>
+          <a href="#" class="hover:text-white">Terms</a>
+          <a href="#home" class="hover:text-white">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const drawer = document.getElementById("drawer");
+    const openBtn = document.getElementById("openMenu");
+    const closeBtn = document.getElementById("closeMenu");
+    const backdrop = document.getElementById("backdrop");
+
+    if (openBtn && drawer) {
+      openBtn.addEventListener("click", function() {
+        drawer.classList.remove("hidden");
+      });
+    }
+
+    if (closeBtn && drawer) {
+      closeBtn.addEventListener("click", function() {
+        drawer.classList.add("hidden");
+      });
+    }
+
+    if (backdrop && drawer) {
+      backdrop.addEventListener("click", function() {
+        drawer.classList.add("hidden");
+      });
+    }
+
+    // Smooth scroll + close drawer after click
+    document.querySelectorAll("#drawer nav a").forEach(link => {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute("href");
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+        drawer.classList.add("hidden");
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
+
